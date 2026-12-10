@@ -29,9 +29,9 @@ export default function Hero() {
         {/* Logo */}
         <div className="mb-8 flex justify-center">
           <img
-            src="/logo.png"
+            src="/logo.svg"
             alt="bauvdel logo"
-            className="w-32 h-32 object-contain glow rounded-2xl"
+            className="h-32 w-auto"
           />
         </div>
 

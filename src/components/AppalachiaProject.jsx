@@ -1,5 +1,5 @@
 import { personalInfo } from '../data/config';
-import { GitHubIcon, DiscordIcon } from './icons/SocialIcons';
+import { DiscordIcon } from './icons/SocialIcons';
 
 export default function AppalachiaProject() {
   const project = personalInfo.featuredProject;
@@ -9,18 +9,15 @@ export default function AppalachiaProject() {
       <div className="max-w-6xl mx-auto">
         <div className="bg-gradient-to-br from-green-900/20 to-emerald-900/20 backdrop-blur-sm rounded-2xl overflow-hidden border border-green-500/30 card-hover">
           <div className="p-8 md:p-12">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-20 h-20">
+            <div className="mb-8">
+              <h2>
                 <img
-                  src="/appalachia/logo.png"
-                  alt="Appalachia Logo"
-                  className="w-full h-full object-contain"
+                  src="/appalachia/logo.svg"
+                  alt={project.name}
+                  className="w-full max-w-md h-auto"
                 />
-              </div>
-              <div>
-                <h2 className="text-4xl md:text-5xl font-bold text-gradient mb-2">{project.name}</h2>
-                <p className="text-gray-300 italic text-lg">{project.tagline}</p>
-              </div>
+              </h2>
+              <p className="text-gray-300 italic text-lg mt-4">{project.tagline}</p>
             </div>
 
             <p className="text-lg text-gray-300 mb-10 leading-relaxed">
@@ -56,16 +53,18 @@ export default function AppalachiaProject() {
                     <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                     </svg>
-                    <span className="text-gray-200 group-hover:text-white transition-colors">Official Website</span>
+                    <span className="text-gray-200 group-hover:text-white transition-colors">Road Atlas</span>
                   </a>
                   <a
-                    href={project.links.github}
+                    href={project.links.donate}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 p-3 bg-gray-800/50 hover:bg-gray-700/50 rounded-lg transition-all group border border-gray-700 hover:border-green-500/50"
                   >
-                    <GitHubIcon className="w-5 h-5 text-green-400" />
-                    <span className="text-gray-200 group-hover:text-white transition-colors">GitHub Repository</span>
+                    <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span className="text-gray-200 group-hover:text-white transition-colors">St. Jude Fundraiser</span>
                   </a>
                   <a
                     href={project.links.discord}
@@ -81,7 +80,7 @@ export default function AppalachiaProject() {
             </div>
 
             <div className="mb-10">
-              <h3 className="text-2xl font-bold mb-6 text-green-400">Screenshots</h3>
+              <h3 className="text-2xl font-bold mb-6 text-green-400">Scenes</h3>
               <div className="grid md:grid-cols-3 gap-4">
                 {project.screenshots.map((screenshot, index) => (
                   <div
@@ -89,8 +88,9 @@ export default function AppalachiaProject() {
                     className="group relative overflow-hidden rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all"
                   >
                     <img
-                      src={screenshot}
-                      alt={`Appalachia Map Screenshot ${index + 1}`}
+                      src={screenshot.src}
+                      alt={screenshot.alt}
+                      loading="lazy"
                       className="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

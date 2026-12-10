@@ -12,7 +12,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/logo.png"
+                src="/logo.svg"
                 alt="bauvdel logo"
                 className="w-10 h-10 object-contain"
               />
